@@ -1,5 +1,18 @@
 
-from pokelab.equipo import mostrar_equipo, calcular_nivel_medio, contar_pokemon
+from pokelab.equipo import calcular_nivel_medio, contar_pokemon
+
+def mostrar_pokemon(pokemon):
+    print("=" * 40)
+    print(f"Nombre: {pokemon["nombre"]}")
+    print(f"Tipo: {pokemon["tipo"]}")
+    print(f"Nivel: {pokemon["nivel"]}")
+    print(f"PS: {pokemon["ps"]}")
+    print("=" * 40)
+
+
+def mostrar_equipo(equipo):
+    for pokemon in equipo:
+        mostrar_pokemon(pokemon)
 
 equipo = [
     {
@@ -29,14 +42,3 @@ nivel_medio = calcular_nivel_medio(equipo)
 print(f"Número de integrantes: {contar_pokemon(equipo)}")
 print(f"Nivel medio: {nivel_medio:.2f}")
 
-'''
-Integración en main.py
-Cuando las cuatro funciones estén terminadas y revisadas, tendrás que:
-1. Importarlas desde pokelab.equipo.
-2. Mostrar el Pokémon con mayor nivel.
-3. Mostrar los PS totales.
-4. Registrar un Pokémon nuevo.
-5. Mostrar el equipo actualizado.
-6. Eliminar uno de los Pokémon.
-7. Volver a mostrar el equipo para comprobar el resultado.
-'''
