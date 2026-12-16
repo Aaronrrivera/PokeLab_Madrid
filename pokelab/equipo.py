@@ -35,24 +35,24 @@ def obtener_total_ps(equipo: list) -> int:
 
 def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int):
     """Registra un nuevo Pokémon en el equipo."""
-    if len(equipo) >=6:
-        return("No se puede registrar más Pokémon. El equipo ya tiene 6 integrantes.")
-    if nivel <1 or nivel >100:
-        return("El nivel debe de estar entre 1 y 100.")
-    if ps <=0:
-        return("Los PS deben de ser mayores a cero.")
-    if buscar_pokemon(equipo, nombre) is not None:
-        return(f"Ya existe un pokémon con el nombre {nombre} en el equipo.")
-    if all(isinstance(arg, str) for arg in [nombre, tipo]) and isinstance(nivel, int) and isinstance(ps, int):
-        nuevo_pokemon = {
-            "nombre": nombre,
-            "tipo": tipo,
-            "nivel": nivel,
-            "ps": ps
-        }
-        equipo.append(nuevo_pokemon)
-        print(f"Pokémon {nombre} registrado correctamente.")
-        return True
+    if not isinstance(nombre, str):
+        return (False, "el nombre debe de ser un texto.")
+    
+    if not isinstance(tipo, str):
+        return (False, "el nombre debe de ser un texto.")
+
+    if type(nivel) is not int:
+        return (False, "El nivel debe de ser un número entero.")
+
+    if type(ps) is not int:
+        return(False, "Los PS deben de ser un número entero.")
+    
+    if nombre in equipo:
+        return nombre.strip()
+    else:
+        not nombre.strip()
+        
+        
 
 def eliminar_pokemon(equipo: list, nombre: str):
     """Elimina un Pokémon del equipo por nombre."""
