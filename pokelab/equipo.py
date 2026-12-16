@@ -39,7 +39,7 @@ def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int)
         return (False, "el nombre debe de ser un texto.")
     
     if not isinstance(tipo, str):
-        return (False, "el nombre debe de ser un texto.")
+        return (False, "el tipo debe de ser un texto.")
 
     if type(nivel) is not int:
         return (False, "El nivel debe de ser un número entero.")
@@ -47,18 +47,42 @@ def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int)
     if type(ps) is not int:
         return(False, "Los PS deben de ser un número entero.")
     
-    if nombre in equipo:
-        return nombre.strip()
-    else:
-        not nombre.strip()
-        
-        
+    if nivel <1 or nivel >100:
+        return(False, "El nivel debe estar entre 1 y 100." )
+    
+    if ps <= 0:
+        return(False, "Los PS deben ser mayores que cero." )
+    
+    nombre = nombre.strip()
+    tipo = tipo.strip()
+
+    if not nombre:
+        return (False, "El nombre no puede estar vacío.")
+    
+    if not tipo:
+        return(False, "El tipo no puede estar vacío.")
+
+    if buscar_pokemon(equipo, nombre) is not None:
+        return(False, "El pokemón ya existe.")
+
+    if len(equipo) >=6:
+        return(False, "El equipo esta lleno.")
+
+    nuevo_pokemon = {
+        "nombre": nombre,
+        "tipo": tipo,
+        "nivel": nivel,
+        "ps": ps
+    }
+
+    equipo.append(nuevo_pokemon)
+    return(True, f"Pokémon {nombre} registrado correctamente.")
 
 def eliminar_pokemon(equipo: list, nombre: str):
     """Elimina un Pokémon del equipo por nombre."""
     pokemon = buscar_pokemon(equipo, nombre)
     if pokemon is None:
-        return(f"No se ha podido eliminar el Pokémon {nombre}. No existe en el equipo.")
+        return(False, f"No se ha podido eliminar el Pokémon {nombre}, no existe en el equipo.")
     else:
         equipo.remove(pokemon)
-        return(f"Pokémon {nombre} eliminado correctamente del equipo.")
+        return(True, f"El pokémon {nombre} ha sido eliminado correctamente del equipo.")

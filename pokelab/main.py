@@ -1,5 +1,5 @@
 
-from pokelab.equipo import calcular_nivel_medio, contar_pokemon
+from pokelab.equipo import calcular_nivel_medio, contar_pokemon, registrar_pokemon
 
 def mostrar_pokemon(pokemon):
     print("=" * 40)
@@ -42,3 +42,7 @@ nivel_medio = calcular_nivel_medio(equipo)
 print(f"Número de integrantes: {contar_pokemon(equipo)}")
 print(f"Nivel medio: {nivel_medio:.2f}")
 
+
+registrar_pokemon(equipo,"Eevee", "Normal", 20, 55)
+
+print(resultado)
