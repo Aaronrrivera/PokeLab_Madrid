@@ -1,5 +1,11 @@
-
-from pokelab.equipo import calcular_nivel_medio, contar_pokemon, registrar_pokemon, eliminar_pokemon, obtener_pokemon_mayor_nivel, obtener_total_ps
+from pokelab.equipo import (
+    calcular_nivel_medio,
+    contar_pokemon,
+    eliminar_pokemon,
+    obtener_pokemon_mayor_nivel,
+    obtener_total_ps,
+    registrar_pokemon,
+)
 
 def mostrar_pokemon(pokemon):
     print("=" * 40)
@@ -35,14 +41,6 @@ equipo = [
     }
 ]
 
-mostrar_equipo(equipo)
-
-nivel_medio = calcular_nivel_medio(equipo)
-
-print(f"Número de integrantes: {contar_pokemon(equipo)}")
-print(f"Nivel medio: {nivel_medio:.2f}")
-
-
 resultado = registrar_pokemon(equipo,"Eevee", "Normal", 20, 55)
 
 resultado_duplicado = registrar_pokemon(equipo,"Eevee", "Normal", 20, 55)
@@ -56,9 +54,14 @@ print(resultado_eliminacion)
 resultado_eliminacion_prueba = eliminar_pokemon(equipo, "Charizar")
 print(resultado_eliminacion_prueba)
 
+nivel_medio = calcular_nivel_medio(equipo)
+
+print(f"Número de integrantes: {contar_pokemon(equipo)}")
+print(f"Nivel medio: {nivel_medio:.2f}")
 
 pokemon_mayor_nivel = obtener_pokemon_mayor_nivel(equipo)
-print(pokemon_mayor_nivel)
+if pokemon_mayor_nivel is not None:
+    mostrar_pokemon(pokemon_mayor_nivel)
 
 ps_total = obtener_total_ps(equipo)
 print(ps_total)
