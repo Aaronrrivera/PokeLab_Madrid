@@ -51,7 +51,7 @@ print(resultado_duplicado)
 resultado_eliminacion = eliminar_pokemon(equipo, "Pikachu")
 print(resultado_eliminacion)
 
-resultado_eliminacion_prueba = eliminar_pokemon(equipo, "Charizar")
+resultado_eliminacion_prueba = eliminar_pokemon(equipo, "Charizard")
 print(resultado_eliminacion_prueba)
 
 nivel_medio = calcular_nivel_medio(equipo)
@@ -64,6 +64,8 @@ if pokemon_mayor_nivel is not None:
     mostrar_pokemon(pokemon_mayor_nivel)
 
 ps_total = obtener_total_ps(equipo)
-print(ps_total)
+print(f"PS totales: {ps_total}")
+
+print("\nEquipo actualizado:")
 
 mostrar_equipo(equipo)

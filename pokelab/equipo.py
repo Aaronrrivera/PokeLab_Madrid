@@ -17,8 +17,10 @@ def contar_pokemon(equipo: list) -> int:
 
 def buscar_pokemon(equipo: list, nombre: str) -> Optional[dict]:
     """Busca un Pokémon por nombre en el equipo."""
+    nombre_normalizado = nombre.strip().casefold()
     for pokemon in equipo:
-        if pokemon["nombre"].lower() == nombre.lower():
+        nombre_pokemon = pokemon["nombre"].strip().casefold()
+        if nombre_normalizado == nombre_pokemon:
             return pokemon
     return None
 
@@ -26,14 +28,14 @@ def obtener_pokemon_mayor_nivel(equipo: list) -> Optional[dict]:
     """Obtiene el Pokémon con el mayor nivel en el equipo."""
     if len(equipo) == 0:
         return None
-    else:
-        return max(equipo, key=lambda pokemon: pokemon["nivel"])
+    
+    return max(equipo, key=lambda pokemon: pokemon["nivel"])
 
 def obtener_total_ps(equipo: list) -> int:
     """Obtiene el total de PS de todos los Pokémon en el equipo."""
     return sum(pokemon["ps"] for pokemon in equipo)
 
-def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int):
+def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int) -> tuple[bool, str]:
     """Registra un nuevo Pokémon en el equipo."""
     if not isinstance(nombre, str):
         return (False, "el nombre debe de ser un texto.")
@@ -78,9 +80,13 @@ def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int)
     equipo.append(nuevo_pokemon)
     return(True, f"Pokémon {nombre} registrado correctamente.")
 
-def eliminar_pokemon(equipo: list, nombre: str):
+def eliminar_pokemon(equipo: list, nombre: str) -> tuple[bool, str]:
     """Elimina un Pokémon del equipo por nombre."""
+    if not isinstance(nombre, str):
+        return (False, "el nombre debe de ser un texto.")
+    
     pokemon = buscar_pokemon(equipo, nombre)
+    
     if pokemon is None:
         return(False, f"No se ha podido eliminar el Pokémon {nombre}, no existe en el equipo.")
     else:
