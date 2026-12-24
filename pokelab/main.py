@@ -1,4 +1,5 @@
 from pokelab.equipo import (
+    buscar_pokemon,
     calcular_nivel_medio,
     contar_pokemon,
     eliminar_pokemon,
@@ -40,6 +41,11 @@ equipo = [
         "ps": 50
     }
 ]
+
+print(buscar_pokemon(equipo, "Pikachu"))
+print(buscar_pokemon(equipo, "pikachu"))
+print(buscar_pokemon(equipo, " PIKACHU "))
+print(buscar_pokemon(equipo, "Mewtwo"))
 
 resultado = registrar_pokemon(equipo,"Eevee", "Normal", 20, 55)
 

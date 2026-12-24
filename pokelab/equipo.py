@@ -38,13 +38,13 @@ def obtener_total_ps(equipo: list) -> int:
 def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int) -> tuple[bool, str]:
     """Registra un nuevo Pokémon en el equipo."""
     if not isinstance(nombre, str):
-        return (False, "el nombre debe de ser un texto.")
+        return(False, "el nombre debe de ser un texto.")
     
     if not isinstance(tipo, str):
-        return (False, "el tipo debe de ser un texto.")
+        return(False, "el tipo debe de ser un texto.")
 
     if type(nivel) is not int:
-        return (False, "El nivel debe de ser un número entero.")
+        return(False, "El nivel debe de ser un número entero.")
 
     if type(ps) is not int:
         return(False, "Los PS deben de ser un número entero.")
@@ -59,16 +59,16 @@ def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int)
     tipo = tipo.strip()
 
     if not nombre:
-        return (False, "El nombre no puede estar vacío.")
+        return(False, "El nombre no puede estar vacío.")
     
     if not tipo:
         return(False, "El tipo no puede estar vacío.")
 
     if buscar_pokemon(equipo, nombre) is not None:
-        return(False, "El pokemón ya existe.")
+        return(False, "El Pokémon ya existe.")
 
     if len(equipo) >=6:
-        return(False, "El equipo esta lleno.")
+        return(False, "El equipo está lleno.")
 
     nuevo_pokemon = {
         "nombre": nombre,
@@ -83,7 +83,7 @@ def registrar_pokemon(equipo: list, nombre: str, tipo: str, nivel: int, ps: int)
 def eliminar_pokemon(equipo: list, nombre: str) -> tuple[bool, str]:
     """Elimina un Pokémon del equipo por nombre."""
     if not isinstance(nombre, str):
-        return (False, "el nombre debe de ser un texto.")
+        return(False, "El nombre debe de ser un texto.")
     
     pokemon = buscar_pokemon(equipo, nombre)
     
@@ -91,4 +91,4 @@ def eliminar_pokemon(equipo: list, nombre: str) -> tuple[bool, str]:
         return(False, f"No se ha podido eliminar el Pokémon {nombre}, no existe en el equipo.")
     else:
         equipo.remove(pokemon)
-        return(True, f"El pokémon {nombre} ha sido eliminado correctamente del equipo.")
+        return(True, f"El Pokémon {nombre} ha sido eliminado correctamente del equipo.")
