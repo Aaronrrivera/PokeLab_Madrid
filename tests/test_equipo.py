@@ -1,3 +1,5 @@
+from tkinter import _test
+
 from pokelab.equipo import (
     contar_pokemon,
     calcular_nivel_medio,
@@ -59,12 +61,9 @@ def test_pokemones_diferentes_niveles():
         "ps": 50
     }
 ]
-    nivel_medio = sum(
-    pokemon["nivel"] for pokemon in equipo
-    ) / len(equipo)
-
     resultado = calcular_nivel_medio(equipo)
-    assert resultado == nivel_medio
+
+    assert resultado == pytest.approx(100 / 3)
 
 def test_lista_vacia:
 
