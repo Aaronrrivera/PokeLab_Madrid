@@ -1,9 +1,7 @@
-from tkinter import _test
-
+import pytest
 from pokelab.equipo import (
     contar_pokemon,
     calcular_nivel_medio,
-    contar_pokemon,
 )
 
 def test_contar_equipo_vacio():
@@ -65,9 +63,41 @@ def test_pokemones_diferentes_niveles():
 
     assert resultado == pytest.approx(100 / 3)
 
-def test_lista_vacia:
+def test_lista_variada():
+    equipo = [
+    {
+        "nombre": "Zoroark",
+        "tipo": "Siniestro",
+        "nivel": 45,
+        "ps": 85
+    },
+    {
+        "nombre": "Pikachu",
+        "tipo": "Eléctrico",
+        "nivel": 30,
+        "ps": 60
+    },
+    {
+        "nombre": "Bulbasaur",
+        "tipo": "Planta/Veneno",
+        "nivel": 25,
+        "ps": 50
+    }
+]
+    resultado = contar_pokemon()
 
-def test_lista_variada:
+    assert resultado == equipo
 
-def test_lista_unica:
+def test_lista_unica():
+    equipo = [
+    {
+        "nombre": "Zoroark",
+        "tipo": "Siniestro",
+        "nivel": 45,
+        "ps": 85
+    }
+]
+    resultado = contar_pokemon(equipo)
+
+    assert resultado == 1
 
