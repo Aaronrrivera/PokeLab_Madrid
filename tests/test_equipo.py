@@ -84,9 +84,9 @@ def test_lista_variada():
         "ps": 50
     }
 ]
-    resultado = contar_pokemon()
+    resultado = contar_pokemon(equipo)
 
-    assert resultado == equipo
+    assert resultado == 3
 
 def test_lista_unica():
     equipo = [
